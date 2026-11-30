@@ -107,7 +107,8 @@ Every setting is read from the environment or from a dotenv file. Most names sta
 # Paper trading (no orders are sent)
 uv run pluto-trading --env-file .env --pair BTC_USDC --paper
 
-# Live trading (requires RIPIO_API_TOKEN / RIPIO_API_SECRET)
+# Live trading (requires RIPIO_API_TOKEN / RIPIO_API_SECRET and
+# RIPIO_PAPER_TRADING=false; .env.example defaults it to true)
 uv run pluto-trading --env-file .env --pair BTC_USDC
 ```
 
