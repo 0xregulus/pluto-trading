@@ -429,6 +429,8 @@ class TradingBot:
         if self.recorder:
             await self.recorder.record_trades(trades)
         self._record_trade_history(trades)
+        # Mark price must not depend on the UI being enabled; risk evaluation needs it.
+        self._last_market_price = trades[-1].price
         self._refresh_risk_evaluation()
         if not primary_prediction:
             self._log_warmup(len(trades))

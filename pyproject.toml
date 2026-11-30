@@ -21,3 +21,11 @@ pluto-trading = "pluto_trading.interfaces.cli:main"
 [build-system]
 requires = ["uv_build>=0.9.7,<0.10.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "pytest>=9.2.0",
+]
