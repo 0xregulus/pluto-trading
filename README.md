@@ -47,7 +47,7 @@ flowchart LR
 - `httpx` (REST), `websockets` (streams), `numpy` (online models), `rich` (terminal UI), `python-dotenv` (config)
 - SQLite for recording and replay
 - `uv` for packaging and environments, `pytest` for tests
-- Jupyter notebook for post-run analysis (`pandas`, `matplotlib`, installed separately)
+- Jupyter notebook for post-run analysis (`pandas`, `matplotlib`, in the `dev` dependency group)
 
 ## Running locally
 
@@ -146,10 +146,10 @@ To analyze a run, open `notebooks/strategy_analysis.ipynb`. It reads the recorde
 
 ### Tests
 
-`pytest` is not listed as a project dependency, so pull it in when you run the tests:
+`pytest` is in the `dev` dependency group, which `uv sync` installs by default:
 
 ```bash
-uv run --with pytest pytest
+uv run pytest
 ```
 
 The tests cover the engine loop, weighted allocations, indicator bias policy, indicators, the risk manager, data feeds, CLI arguments and replay/live drift.
@@ -176,8 +176,6 @@ tests/             # pytest suite
 
 - **Single exchange.** Only Ripio Trade is supported. Supporting another venue means writing a new client and stream adapter.
 - **No published performance results.** The repo ships tooling for backtesting and analysis but makes no claims about profitability. Treat live trading as experimental.
-- **Known failing test.** `tests/test_bot_replay.py::test_trading_bot_replay_updates_risk_state` currently fails (21 of 22 tests pass).
-- **Dev dependencies are not declared.** `pytest` and the notebook dependencies (`pandas`, `matplotlib`, `notebook`) are not in `pyproject.toml`.
 - **No CI** is configured yet.
 - The notifier only writes to the log. It has no external channel such as chat or email.
 
